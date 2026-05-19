@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengaturan Akun - PPDB SMP Islam Hegarmanah</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/logo.jpg" class="rounded-circle" />
+    <link rel="stylesheet" href="assets/css/style2.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="d-flex flex-column p-3">
+      <div class="sidebar-header">
+        <h5 class="text-white"><i class="bi bi-moon-stars-fill me-2"></i>PPDB <br />SMP ISLAM<br />HEGARAMANAH</h5>
+      </div>
+      <ul class="nav nav-pills flex-column my-3">
+        <li class="nav-item mb-2">
+          <a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="formulir.html" class="nav-link"><i class="bi bi-card-list me-2"></i> Formulir</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="upload.html" class="nav-link"><i class="bi bi-file-earmark-arrow-up me-2"></i> Upload Dokumen</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="pengumuman2.html" class="nav-link"><i class="bi bi-megaphone me-2"></i> Pengumuman</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="cetak.html" class="nav-link"><i class="bi bi-printer me-2"></i> Cetak Berkas</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="settings.html" class="nav-link active"><i class="bi bi-gear-fill me-2"></i> Pengaturan</a>
+        </li>
+      </ul>
+      <div class="mt-auto">
+        <hr class="text-secondary" />
+        <div class="d-grid px-2 mb-3">
+          <button type="button" class="btn btn-outline-light logout" data-logout-target="index.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="content p-4">
+      <header class="content-header mb-4">
+        <h1 class="h3">Pengaturan Akun</h1>
+      </header>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <p class="text-muted">Gunakan form ini untuk mengganti username (nomor registrasi) dan/atau password Anda. Perubahan disimpan secara lokal (localStorage).</p>
+
+          <form id="settingsForm" class="row g-3 needs-validation" novalidate>
+            <div class="col-12">
+              <label for="currentUsername" class="form-label">Username Saat Ini</label>
+              <input type="text" id="currentUsername" class="form-control" readonly />
+            </div>
+
+            <div class="col-md-6">
+              <label for="newUsername" class="form-label">Username Baru (opsional)</label>
+              <input type="text" id="newUsername" class="form-control" placeholder="PPDB-2025-1234" />
+            </div>
+
+            <div class="col-md-6">
+              <label for="currentPassword" class="form-label">Password Saat Ini</label>
+              <input type="password" id="currentPassword" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="newPassword" class="form-label">Password Baru (opsional)</label>
+              <input type="password" id="newPassword" class="form-control" minlength="6" />
+            </div>
+
+            <div class="col-md-6">
+              <label for="confirmPassword" class="form-label">Konfirmasi Password Baru</label>
+              <input type="password" id="confirmPassword" class="form-control" />
+            </div>
+
+            <div class="col-12 text-end">
+              <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+          </form>
+
+          <div id="settingsMessage" class="mt-3"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      (function () {
+        const currentUsernameEl = document.getElementById("currentUsername");
+        const newUsernameEl = document.getElementById("newUsername");
+        const currentPasswordEl = document.getElementById("currentPassword");
+        const newPasswordEl = document.getElementById("newPassword");
+        const confirmPasswordEl = document.getElementById("confirmPassword");
+        const settingsForm = document.getElementById("settingsForm");
+        const msgEl = document.getElementById("settingsMessage");
+
+        // Get stored credentials (fallbacks)
+        const storedCustomUser = localStorage.getItem("customUsername");
+        const storedCustomPass = localStorage.getItem("customPassword");
+        const fallbackReg = localStorage.getItem("lastRegistrationNumber");
+        const fallbackPass = localStorage.getItem("lastPassword");
+
+        const currentUsername = storedCustomUser || fallbackReg || "";
+        const currentPassword = storedCustomPass || fallbackPass || "";
+
+        currentUsernameEl.value = currentUsername;
+
+        settingsForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          msgEl.innerHTML = "";
+
+          // Basic validation: current password must match stored
+          if (!currentPasswordEl.value) {
+            msgEl.innerHTML = '<div class="alert alert-warning">Masukkan password saat ini untuk memverifikasi perubahan.</div>';
+            return;
+          }
+
+          if (currentPasswordEl.value !== currentPassword) {
+            msgEl.innerHTML = '<div class="alert alert-danger">Password saat ini tidak cocok.</div>';
+            return;
+          }
+
+          // If new password provided, confirm match
+          const newU = newUsernameEl.value.trim();
+          const newP = newPasswordEl.value;
+          const confP = confirmPasswordEl.value;
+
+          if (newP) {
+            if (newP.length < 6) {
+              msgEl.innerHTML = '<div class="alert alert-warning">Password baru minimal 6 karakter.</div>';
+              return;
+            }
+            if (newP !== confP) {
+              msgEl.innerHTML = '<div class="alert alert-warning">Konfirmasi password tidak cocok.</div>';
+              return;
+            }
+          }
+
+          // Save changes to localStorage
+          if (newU) {
+            localStorage.setItem("customUsername", newU);
+            currentUsernameEl.value = newU;
+          }
+          if (newP) {
+            localStorage.setItem("customPassword", newP);
+          }
+
+          msgEl.innerHTML = '<div class="alert alert-success">Perubahan tersimpan. Gunakan kredensial baru untuk login berikutnya.</div>';
+          // Clear password fields
+          currentPasswordEl.value = "";
+          newPasswordEl.value = "";
+          confirmPasswordEl.value = "";
+        });
+      })();
+    </script>
+  </body>
+</html>

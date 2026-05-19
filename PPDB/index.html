@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PPDB SMP Islam Hegarmanah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/logo.jpg" class="rounded-circle" />
+    <meta name="description" content="PPDB Online sekolah - Pendaftaran Siswa Baru Tahun 2025/2026" />
+    <meta name="keywords" content="PPDB, SMP, Pendaftaran, alamat, Sekolah, Siswa Baru" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+  </head>
+  <body>
+    <!-- Header/Navbar -->
+    <header class="headbar bg-white shadow-sm position-sticky top-0 w-100" style="z-index: 1050">
+      <div class="container-fluid headbar-content d-flex align-items-center justify-content-between py-2">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn sidebar-toggle-btn me-2 d-flex align-items-center" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+            <i class="fas fa-bars lg-2"></i>
+          </button>
+        </div>
+        <div class="dropdown">
+          <button class="btn user-dropdown-toggle d-flex align-items-center px-2 py-1" type="button" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="user-avatar me-2">
+              <img src="https://ui-avatars.com/api/?name=PPDB&background=6a5acd&color=fff&rounded=true&size=48" alt="User Avatar" />
+            </span>
+            <span class="user-name d-none d-md-inline fw-semibold" style="color: #f7f7f7">Masuk </span>
+            <i class="fa-solid fa-chevron-down lg-2" style="color: #ebebeb"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu shadow" aria-labelledby="dropdownUser">
+            <li>
+              <a class="dropdown-item py-2 px-3" href="login.html"><i class="fa-solid fa-sign-in-alt me-2"></i>Masuk Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel" style="z-index: 12000">
+      <div class="offcanvas-header border-bottom-0 pb-0" style="background: linear-gradient(135deg, #6a5acd 60%, #395893 100%); border-radius: 0 0 24px 0; box-shadow: 0 2px 12px rgba(106, 90, 205, 0.08)">
+        <div class="w-100 d-flex flex-column align-items-center py-3" style="gap: 6px">
+          <div style="background: rgba(255, 255, 255, 0.13); border-radius: 18px; padding: 10px 18px 6px 18px; box-shadow: 0 2px 12px rgba(106, 90, 205, 0.1); display: flex; flex-direction: column; align-items: center">
+            <img src="img/logo.jpg" alt="Logo Sekolah" style="width: 62px; height: 62px; border-radius: 16px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(106, 90, 205, 0.1); margin-bottom: 4px; object-fit: cover; background: #fff" />
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0 pt-2" style="background: linear-gradient(135deg, #f8f9fa 60%, #e6e6fa 100%); min-height: 100vh">
+        <nav class="w-100">
+          <ul class="nav flex-column w-100 pt-3">
+            <li class="nav-item w-100 mb-2">
+              <a href="index.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #6a5acd; font-weight: 600; background: rgba(106, 90, 205, 0.08); border-radius: 8px">
+                <i class="fas fa-home me-2"></i> Home
+              </a>
+            </li>
+            <li class="nav-item w-100 mb-2">
+              <a href="ppdb.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #395893; font-weight: 600"><i class="fas fa-sync-alt me-2"></i> Daftar Sekarang</a>
+            </li>
+            <li class="nav-item w-100 mb-2">
+              <a href="data-sudah-daftar.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #395893; font-weight: 600"><i class="fas fa-users me-2"></i> Data Sudah Daftar</a>
+            </li>
+            <li class="nav-item w-100 mb-2">
+              <a href="pengumuman.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #395893; font-weight: 600"><i class="fas fa-bullhorn me-2"></i> Pengumuman</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="w-100 text-center mt-4 pb-3" style="font-size: 0.95rem; color: #6a5acd; opacity: 0.7">
+          <i class="fas fa-envelope me-2"></i>SMPIslamHegarmanah.sch.id<br />
+          <i class="fas fa-phone me-2"></i>0812-3456-7890
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- Banner Pendaftaran -->
+      <section class="register-banner fade-in">
+        <div class="container">
+          <h2>AYO SEGERA DAFTAR KUOTA TERBATAS !</h2>
+          <div>
+            <a href="ppdb.html" class="btn btn-primary">DAFTAR SEKARANG</a>
+            <a href="login.html" class="btn btn-secondary">MASUK KE WEB</a>
+          </div>
+        </div>
+      </section>
+      <div class="section-divider"></div>
+
+      <!-- Poster PPDB -->
+      <section class="promo-poster fade-in" style="padding: 0">
+        <div class="poster-fullwrap poster-landscape-carousel">
+          <div id="posterCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#posterCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="img/smp1.jpg?auto=format&fit=crop&w=1200&q=80" class="d-block w-100 poster-img-landscape" alt="Poster PPDB 2025/2026" loading="lazy" />
+              </div>
+              <div class="carousel-item">
+                <img src="img/smp2.jpg?auto=format&fit=crop&w=1200&q=80" class="d-block w-100 poster-img-landscape" alt="Poster PPDB Tahun Lalu" loading="lazy" />
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#posterCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#posterCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="section-divider"></div>
+
+      <!-- Statistik Pendaftaran -->
+      <section class="stats fade-in" style="padding: 50px 0 0 0">
+        <div class="stats-fullwrap">
+          <div class="stat-card">
+            <i class="fas fa-user-plus"></i>
+            <p>Total Pendaftar</p>
+            <span class="counter" data-target="122">0</span>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-book"></i>
+            <p>Data Sekolah</p>
+            <span class="counter" data-target="18">0</span>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-layer-group"></i>
+            <p>Data Jenjang</p>
+            <span class="counter" data-target="1">0</span>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-chart-pie"></i>
+            <p>Kuota Pendaftaraan</p>
+            <span class="counter" data-target="216">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Informasi Pendaftaran Modern (Sidebar Tab + Konten) -->
+      <section class="info-pendaftaran-modern fade-in">
+        <div class="container py-3">
+          <div class="card shadow-sm p-3 p-md-4" style="border-radius: 18px; background: #fff; max-width: 1100px; margin: 0 auto">
+            <div class="row g-0 align-items-stretch">
+              <div class="col-12 col-md-4 col-lg-3 mb-3 mb-md-0 pe-md-4 border-end" style="min-width: 180px">
+                <div class="nav flex-md-column nav-pills gap-2 w-100" id="infoTab" role="tablist" aria-orientation="vertical">
+                  <button class="nav-link info-tab-btn active" id="tab-info" data-bs-toggle="pill" data-bs-target="#info-content" type="button" role="tab" aria-controls="info-content" aria-selected="true">Informasi Pendaftaran</button>
+                  <button class="nav-link info-tab-btn" id="tab-syarat" data-bs-toggle="pill" data-bs-target="#syarat-content" type="button" role="tab" aria-controls="syarat-content" aria-selected="false">Syarat Pendaftaran</button>
+                  <button class="nav-link info-tab-btn" id="tab-kontak" data-bs-toggle="pill" data-bs-target="#kontak-content" type="button" role="tab" aria-controls="kontak-content" aria-selected="false">Kontak Pendaftaran</button>
+                </div>
+              </div>
+              <div class="col-12 col-md-8 col-lg-9 ps-md-4 pt-2 pt-md-0">
+                <div class="tab-content" id="infoTabContent">
+                  <div class="tab-pane fade show active" id="info-content" role="tabpanel" aria-labelledby="tab-info">
+                    <div class="steps mb-3">
+                      <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                          <p>Calon Siswa mendaftar di web pendaftaran.</p>
+                          <a href="ppdb.html" class="btn btn-primary">Daftar Sekarang</a>
+                        </div>
+                      </div>
+                      <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                          <p>Jika selesai pendaftaran silahkan login dengan username dan password saat pendaftaran.</p>
+                          <a href="login.html" class="btn btn-success">Masuk Login</a>
+                        </div>
+                      </div>
+                      <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                          <p>Lengkapi Formulir yang diberikan dengan data yang benar.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="alert alert-info p-2 px-3 mb-0" style="font-size: 0.98rem">Untuk info lebih lanjut, silakan hubungi kontak admin di tab Kontak Pendaftaran.</div>
+                  </div>
+                  <div class="tab-pane fade" id="syarat-content" role="tabpanel" aria-labelledby="tab-syarat">
+                    <h5 class="mb-3">Syarat Pendaftaran</h5>
+                    <ul class="mb-2 ps-3">
+                      <li>Mengisi formulir pendaftaran online.</li>
+                      <li>Scan/foto rapor terakhir.</li>
+                      <li>Scan/foto Kartu Keluarga (KK).</li>
+                      <li>Pas foto terbaru (3x4).</li>
+                    </ul>
+                    <div class="alert alert-warning p-2 px-3 mb-0" style="font-size: 0.98rem">Berkas dapat diunggah saat pendaftaran atau dibawa saat verifikasi ke sekolah.</div>
+                  </div>
+                  <div class="tab-pane fade" id="kontak-content" role="tabpanel" aria-labelledby="tab-kontak">
+                    <h5 class="mb-3">Kontak Pendaftaran</h5>
+                    <div class="d-flex flex-column gap-3">
+                      <div class="d-flex align-items-center gap-3">
+                        <img src="https://ui-avatars.com/api/?name=Info+Lainnya&background=6a5acd&color=fff&rounded=true&size=64" alt="Info Lainnya" style="width: 54px; height: 54px; border-radius: 50%; background: #f3f3ff" />
+                        <div>
+                          <div class="fw-semibold" style="font-size: 1.08rem">Informasi Lainnya</div>
+                          <a href="tel:085860111118" class="text-decoration-none" style="color: #6a5acd; font-size: 0.98rem">085860111118</a>
+                        </div>
+                      </div>
+                      <hr class="my-1" />
+                      <div class="d-flex align-items-center gap-3">
+                        <img src="https://ui-avatars.com/api/?name=Admin+Kampus+2&background=6a5acd&color=fff&rounded=true&size=64" alt="Admin 2" style="width: 54px; height: 54px; border-radius: 50%; background: #f3f3ff" />
+                        <div>
+                          <div class="fw-semibold" style="font-size: 1.08rem">Admin 2</div>
+                          <a href="tel:085720692091" class="text-decoration-none" style="color: #6a5acd; font-size: 0.98rem">085720692091</a>
+                        </div>
+                      </div>
+                      <hr class="my-1" />
+                      <div class="d-flex align-items-center gap-3">
+                        <img src="https://ui-avatars.com/api/?name=Admin+Kampus+1&background=6a5acd&color=fff&rounded=true&size=64" alt="Admin 1" style="width: 54px; height: 54px; border-radius: 50%; background: #f3f3ff" />
+                        <div>
+                          <div class="fw-semibold" style="font-size: 1.08rem">Admin 1</div>
+                          <a href="tel:085724907290" class="text-decoration-none" style="color: #6a5acd; font-size: 0.98rem">085724907290</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Statistik Sekolah -->
+      <div class="section-divider"></div>
+      <section class="school-stats fade-in">
+        <div class="container">
+          <h3>Data Statistik Sekolah</h3>
+          <table id="schoolStatsTable">
+            <thead>
+              <tr>
+                <th>NPSN</th>
+                <th>Nama Sekolah</th>
+                <th>Pendaftar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>-</td>
+                <td>Lainnya</td>
+                <td><span class="count">2</span></td>
+              </tr>
+              <tr>
+                <td>20277703</td>
+                <td>SD NEGERI 08 CILUBANG</td>
+                <td><span class="count">6</span></td>
+              </tr>
+              <tr>
+                <td>20277865</td>
+                <td>SD NEGERI 07 CILUBANG</td>
+                <td><span class="count">4</span></td>
+              </tr>
+              <tr>
+                <td>20277865</td>
+                <td>MI NEGERI CILUBANG</td>
+                <td><span class="count">1</span></td>
+              </tr>
+              <tr>
+                <td>20277754</td>
+                <td>SD NEGERI 05 CILUBANG</td>
+                <td><span class="count">3</span></td>
+              </tr>
+              <tr>
+                <td>20277685</td>
+                <td>MI HEGARMANAH</td>
+                <td><span class="count">1</span></td>
+              </tr>
+              <tr>
+                <td>20247024</td>
+                <td>MI CILUBANG</td>
+                <td><span class="count">6</span></td>
+              </tr>
+              <tr>
+                <td>69756867</td>
+                <td>SD NEGERI 01 CILUBANG</td>
+                <td><span class="count">1</span></td>
+              </tr>
+              <tr>
+                <td>20202415</td>
+                <td>SD NEGERI 03 CILUBANG</td>
+                <td><span class="count">6</span></td>
+              </tr>
+              <tr>
+                <td>20258417</td>
+                <td>SD NEGERI 02 CILUBANG</td>
+                <td><span class="count">6</span></td>
+              </tr>
+              <tr>
+                <td>20247053</td>
+                <td>SD NEGERI 01 CILUBANG</td>
+                <td><span class="count">75</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <nav class="d-flex justify-content-end mt-2">
+            <ul class="pagination pagination-sm mb-0" id="schoolStatsPagination">
+              <li class="page-item"><button class="page-link" id="prevStatsPage">&laquo;</button></li>
+              <li class="page-item"><span class="page-link" id="statsPageInfo">1 / 2</span></li>
+              <li class="page-item"><button class="page-link" id="nextStatsPage">&raquo;</button></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container text-center">
+        <div class="footer-links mb-2">
+          <a href="mailto:ppdb@SMPIslamHegarmanah.sch.id"><i class="fas fa-envelope me-1"></i> Email</a>
+          <a href="https://maps.app.goo.gl/2Qw2Qw2Qw2Qw2Qw2A" target="_blank"><i class="fas fa-map-marker-alt me-1"></i> Lokasi</a>
+          <a href="https://instagram.com/SMPIslamHegarmanah" target="_blank"><i class="fab fa-instagram me-1"></i> Instagram</a>
+        </div>
+        <div class="mb-1">Alamat Kp Cilubang Rt.01/Rw.10 Desa Hegarmanah Kecamatan Cicantayan Kabupaten Sukabumi</div>
+        <p class="mb-0">Copyright © 2025 PPDB</p>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Bubble -->
+    <a href="https://wa.me/6281234567890" class="wa-float-bubble" target="_blank" aria-label="Chat via WhatsApp">
+      <span class="wa-bubble-icon"><i class="fab fa-whatsapp"></i></span>
+      <span class="wa-bubble-text">
+        Hubungi Kami Disini<br />
+        <span class="wa-bubble-sub">via WhatsApp</span>
+      </span>
+    </a>
+    <!-- Bootstrap JS agar sidebar offcanvas berfungsi -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      // Pagination for school stats table
+      const statsRows = Array.from(document.querySelectorAll("#schoolStatsTable tbody tr"));
+      const rowsPerPage = 7;
+      let statsPage = 1;
+      const totalStatsPages = Math.ceil(statsRows.length / rowsPerPage);
+      const statsPageInfo = document.getElementById("statsPageInfo");
+      function renderStatsPage(page) {
+        statsRows.forEach((row, i) => {
+          row.style.display = i >= (page - 1) * rowsPerPage && i < page * rowsPerPage ? "" : "none";
+        });
+        statsPageInfo.textContent = `${page} / ${totalStatsPages}`;
+      }
+      document.getElementById("prevStatsPage").onclick = function () {
+        if (statsPage > 1) {
+          statsPage--;
+          renderStatsPage(statsPage);
+        }
+      };
+      document.getElementById("nextStatsPage").onclick = function () {
+        if (statsPage < totalStatsPages) {
+          statsPage++;
+          renderStatsPage(statsPage);
+        }
+      };
+      renderStatsPage(statsPage);
+    </script>
+  </body>
+</html>

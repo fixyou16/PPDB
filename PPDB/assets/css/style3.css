@@ -1,0 +1,117 @@
+
+.admin-theme {
+  /* PALET WARNA BARU: Ungu Modern & Dinamis */
+  --primary-color: #7367f0; /* Ungu lavender yang cerah */
+  --primary-light: #f1f0ff;
+  --secondary-color: #28c76f; /* Hijau cerah untuk status 'sukses' */
+  --accent-color-warning: #ff9f43; /* Oranye untuk 'warning' */
+  --accent-color-danger: #ea5455; /* Merah untuk 'danger' */
+}
+
+/* Kustomisasi Sidebar Admin yang Lebih Berwarna */
+.admin-theme #sidebar {
+  /* GRADASI BARU: Ungu yang energik */
+  background: linear-gradient(170deg, #7367f0 0%, #435ebe 100%);
+  box-shadow: 0 5px 25px -5px rgba(115, 103, 240, 0.5);
+}
+
+.admin-theme #sidebar .sidebar-header h4 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.admin-theme #sidebar .nav-link:hover {
+  /* Efek "glow" saat hover */
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+.admin-theme #sidebar .nav-link.active {
+  /* Efek aktif yang menonjol */
+  background-color: var(--text-white);
+  color: var(--primary-color);
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: translateX(0);
+}
+
+/* Kustomisasi Header Admin */
+.admin-theme .content-header {
+  border-bottom-color: var(--border-color);
+}
+.admin-theme .breadcrumb-item a {
+  color: var(--primary-color);
+}
+.admin-theme .btn-primary {
+  /* Tombol utama di header */
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 10px rgba(115, 103, 240, 0.4);
+}
+.admin-theme .btn-primary:hover {
+  background-color: #5e50ee;
+  box-shadow: 0 7px 14px rgba(115, 103, 240, 0.5);
+}
+.admin-theme .header-profile:hover {
+  background-color: var(--primary-light);
+}
+
+/* Kartu Statistik Admin yang Lebih Visual */
+.stat-card {
+  overflow: hidden; /* Penting untuk efek background */
+  position: relative;
+}
+.stat-card .card-body {
+  position: relative;
+  z-index: 2;
+}
+.stat-card i.fs-1 {
+  font-size: 3.5rem !important;
+  color: rgba(0, 0, 0, 0.1);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all var(--transition-speed) ease;
+}
+.stat-card:hover i.fs-1 {
+  transform: translateY(-50%) scale(1.1);
+  color: rgba(0, 0, 0, 0.15);
+}
+.stat-card .text-xs {
+  font-size: 0.8rem;
+}
+
+/* Kustomisasi Tabel Admin */
+.admin-theme .table thead {
+  background-color: var(--primary-light);
+  border-bottom: 2px solid var(--primary-color);
+}
+.admin-theme .table thead th {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+.admin-theme .table-hover tbody tr:hover {
+  background-color: var(--primary-light);
+}
+.admin-theme .table td {
+  vertical-align: middle;
+}
+
+/* Badge Status yang Lebih Jelas */
+.badge-status {
+  padding: 0.4em 0.8em;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+.badge-status.verified {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+}
+.badge-status.pending {
+  background-color: #fff1e6;
+  color: var(--accent-color-warning);
+}
+.badge-status.complete {
+  background-color: #e5f9ed;
+  color: var(--secondary-color);
+}

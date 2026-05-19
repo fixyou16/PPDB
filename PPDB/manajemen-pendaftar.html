@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Pendaftar - Admin PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="assets/css/style2.css" />
+    <link rel="icon" type="image/jpg" href="img/logo.jpg" class="rounded-circle" />
+  </head>
+  <body class="admin-theme">
+    <!-- SIDEBAR ADMIN -->
+    <nav id="sidebar" class="d-flex flex-column p-3">
+      <div class="sidebar-header">
+        <h4 class="text-white"><i class="bi bi-shield-lock-fill me-2"></i>Admin Panel</h4>
+      </div>
+      <ul class="nav nav-pills flex-column my-3">
+        <li class="nav-item mb-2">
+          <a href="admin.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="manajemen-pendaftar.html" class="nav-link active"><i class="bi bi-people-fill me-2"></i> Manajemen Pendaftar</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="validasi-dokumen.html" class="nav-link"><i class="bi bi-file-earmark-check-fill me-2"></i> Validasi Dokumen</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="kelola-pengumuman.html" class="nav-link"><i class="bi bi-megaphone-fill me-2"></i> Kelola Pengumuman</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="export-data.html" class="nav-link"><i class="bi bi-download me-2"></i> Export Data</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="pengaturan.html" class="nav-link"><i class="bi bi-gear-fill me-2"></i> Pengaturan</a>
+        </li>
+      </ul>
+      <div class="mt-auto">
+        <hr class="text-secondary" />
+        <div class="d-grid px-2 mb-3">
+          <button type="button" class="btn btn-outline-light logout" data-logout-target="login-admin.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="content">
+      <header class="content-header">
+        <div class="header-title">
+          <h1 class="h3">Manajemen Pendaftar</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="admin.html">Dashboard</a></li>
+              <li class="breadcrumb-item active">Pendaftar</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <a href="tambah-pendaftar-manual.html" class="btn btn-primary"><i class="bi bi-plus-circle-fill me-2"></i>Tambah Manual</a>
+        </div>
+      </header>
+
+      <!-- Filter & Search -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-8"><input type="search" id="searchInput" class="form-control" placeholder="Cari nama siswa atau nama pendaftar..." /></div>
+            <div class="col-md-4">
+              <button class="btn btn-outline-primary w-100" id="refreshBtn"><i class="bi bi-arrow-clockwise me-2"></i>Muat Ulang Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Pendaftar -->
+      <div class="card">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>No. Pendaftar</th>
+                  <th>Nama Pendaftar</th>
+                  <th>Nama Siswa</th>
+                  <th>Hubungan</th>
+                  <th>Asal Sekolah</th>
+                  <th>No. WhatsApp</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pendaftarTableBody">
+                <tr>
+                  <td colspan="7" class="text-center py-4 text-muted">Memuat data pendaftar...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer bg-white">
+          <small class="text-muted">Total pendaftar: <strong id="totalPendaftar">0</strong></small>
+        </div>
+      </div>
+    </main>
+    <div class="modal fade" id="confirmLogoutModal" tabindex="-1" aria-labelledby="confirmLogoutLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="confirmLogoutLabel">Konfirmasi Logout</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">Apakah Anda yakin ingin keluar dari akun ini?</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="logoutCancelBtn">Tidak</button>
+            <button type="button" class="btn btn-danger" id="logoutConfirmBtn">Ya, Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Load registrant data from localStorage
+      function loadPendaftarData() {
+        const tableBody = document.getElementById("pendaftarTableBody");
+        const totalEl = document.getElementById("totalPendaftar");
+
+        const applicant = localStorage.getItem("pendaftarApplicant") || "";
+        const relation = localStorage.getItem("pendaftarRelation") || "";
+        const studentName = localStorage.getItem("pendaftarName") || "";
+        const school = localStorage.getItem("pendaftarSchool") || "";
+        const phone = localStorage.getItem("pendaftarPhone") || "";
+
+        if (!applicant || !studentName) {
+          tableBody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">Belum ada data pendaftar</td></tr>';
+          totalEl.textContent = "0";
+          return;
+        }
+
+        // Generate registration number based on name hash
+        const regNumber = "PPDB-2025-" + Math.floor(1000 + Math.random() * 9000);
+
+        // Map relation display names
+        const relationMap = {
+          ayah: "Ayah",
+          ibu: "Ibu",
+          wali: "Wali",
+          kakak: "Kakak",
+          adik: "Adik",
+          paman: "Paman",
+          bibi: "Bibi",
+          kakek: "Kakek",
+          nenek: "Nenek",
+          lainnya: "Lainnya",
+        };
+        const relationDisplay = relationMap[relation] || relation;
+
+        tableBody.innerHTML = `
+          <tr>
+            <td><span class="badge bg-primary">${regNumber}</span></td>
+            <td><strong>${applicant}</strong></td>
+            <td><strong>${studentName}</strong></td>
+            <td>${relationDisplay}</td>
+            <td>${school}</td>
+            <td><a href="https://wa.me/${phone.replace(/^0/, "62")}" target="_blank" class="text-decoration-none">${phone}</a></td>
+            <td>
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-primary" onclick="viewDetail('${regNumber}')">Detail</button>
+                <button class="btn btn-outline-success" onclick="approveData('${regNumber}')">Setuju</button>
+                <button class="btn btn-outline-danger" onclick="rejectData('${regNumber}')">Tolak</button>
+              </div>
+            </td>
+          </tr>
+        `;
+        totalEl.textContent = "1";
+      }
+
+      function viewDetail(regNumber) {
+        alert(
+          `Detail Pendaftar:\n\nNo. Registrasi: ${regNumber}\nNama Pendaftar: ${localStorage.getItem("pendaftarApplicant")}\nNama Siswa: ${localStorage.getItem("pendaftarName")}\nHubungan: ${localStorage.getItem(
+            "pendaftarRelation"
+          )}\nSekolah: ${localStorage.getItem("pendaftarSchool")}\nNo. WA: ${localStorage.getItem("pendaftarPhone")}`
+        );
+      }
+
+      function approveData(regNumber) {
+        if (confirm("Setujui data pendaftar ini?")) {
+          const applicant = localStorage.getItem("pendaftarApplicant");
+          const studentName = localStorage.getItem("pendaftarName");
+          const phone = localStorage.getItem("pendaftarPhone");
+          const password = Math.random().toString(36).slice(-8).toUpperCase();
+
+          // Save approval status and credentials
+          localStorage.setItem("pendaftarStatus", "approved");
+          localStorage.setItem("pendaftarPassword", password);
+          localStorage.setItem("pendaftarRegNumber", regNumber);
+
+          // Format phone for WhatsApp
+          const phoneForWa = phone.replace(/^0/, "62");
+
+          // Create WhatsApp message
+          const waMessage =
+            `Assalamu'alaikum ${applicant},%0A%0A` +
+            `Selamat! Data pendaftaran ${studentName} telah DISETUJUI oleh panitia PPDB.%0A%0A` +
+            `Berikut adalah kredensial akun Anda:%0A` +
+            `Username: ${regNumber}%0A` +
+            `Password: ${password}%0A%0A` +
+            `Silakan login di web PPDB untuk melengkapi formulir dan upload dokumen.%0A%0A` +
+            `Terima kasih,%0A` +
+            `Panitia PPDB SMP Islam Hegarmanah`;
+
+          // WhatsApp gateway URL
+          const waUrl = `https://wa.me/${phoneForWa}?text=${encodeURIComponent(waMessage)}`;
+
+          // Show confirmation and open WhatsApp
+          alert(`✅ Data disetujui!\n\nUsername: ${regNumber}\nPassword: ${password}\n\nPesan WhatsApp akan dikirim ke ${phone}`);
+          window.open(waUrl, "_blank");
+
+          // Reload data
+          setTimeout(loadPendaftarData, 1500);
+        }
+      }
+
+      function rejectData(regNumber) {
+        const rejectReason = prompt("Masukkan alasan penolakan (opsional):");
+        if (rejectReason !== null) {
+          const applicant = localStorage.getItem("pendaftarApplicant");
+          const studentName = localStorage.getItem("pendaftarName");
+          const phone = localStorage.getItem("pendaftarPhone");
+
+          // Save rejection status
+          localStorage.setItem("pendaftarStatus", "rejected");
+          localStorage.setItem("pendaftarRejectReason", rejectReason);
+
+          // Format phone for WhatsApp
+          const phoneForWa = phone.replace(/^0/, "62");
+
+          // Create rejection WhatsApp message
+          const waMessage =
+            `Assalamu'alaikum ${applicant},%0A%0A` +
+            `Mohon maaf, pendaftaran ${studentName} untuk PPDB SMP Islam Hegarmanah belum dapat disetujui.%0A%0A` +
+            `Alasan: ${rejectReason || "Data tidak sesuai dengan persyaratan"}%0A%0A` +
+            `Silakan hubungi panitia untuk informasi lebih lanjut:%0A` +
+            `📞 0812-3456-7890%0A` +
+            `📧 ppdb@smphegarmanah.sch.id%0A%0A` +
+            `Kami mohon kesabaran dan pengertiannya.%0A%0A` +
+            `Salam hormat,%0A` +
+            `Panitia PPDB SMP Islam Hegarmanah`;
+
+          // WhatsApp gateway URL
+          const waUrl = `https://wa.me/${phoneForWa}?text=${encodeURIComponent(waMessage)}`;
+
+          // Show confirmation and open WhatsApp
+          alert(`❌ Data ditolak!\n\nAlasan: ${rejectReason || "Data tidak sesuai"}\n\nPesan WhatsApp akan dikirim ke ${phone}`);
+          window.open(waUrl, "_blank");
+
+          // Reload data
+          setTimeout(loadPendaftarData, 1500);
+        }
+      }
+
+      // Search functionality
+      document.getElementById("searchInput").addEventListener("keyup", function () {
+        const query = this.value.toLowerCase();
+        const rows = document.querySelectorAll("#pendaftarTableBody tr");
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(query) ? "" : "none";
+        });
+      });
+
+      // Refresh button
+      document.getElementById("refreshBtn").addEventListener("click", loadPendaftarData);
+
+      // Load data on page load
+      document.addEventListener("DOMContentLoaded", loadPendaftarData);
+
+      // Logout confirmation and handler
+      document.addEventListener("DOMContentLoaded", function () {
+        const logoutButtons = document.querySelectorAll(".logout");
+        const confirmModalEl = document.getElementById("confirmLogoutModal");
+        let confirmModal = null;
+        if (confirmModalEl && typeof bootstrap !== "undefined" && bootstrap.Modal) {
+          confirmModal = new bootstrap.Modal(confirmModalEl);
+        }
+
+        function clearClientAuth() {
+          try {
+            sessionStorage.clear();
+            localStorage.removeItem("auth");
+            localStorage.removeItem("user");
+          } catch (err) {
+            console.warn("Error clearing storage during logout:", err);
+          }
+        }
+
+        function handleLogoutClick(e) {
+          e.preventDefault();
+          if (confirmModal) {
+            confirmModal.show();
+          } else {
+            if (window.confirm("Apakah Anda yakin ingin keluar dari akun ini?")) {
+              clearClientAuth();
+              window.location.href = "login-admin.html";
+            }
+          }
+        }
+
+        logoutButtons.forEach((btn) => btn.addEventListener("click", handleLogoutClick));
+
+        const confirmBtn = document.getElementById("logoutConfirmBtn");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", function () {
+            clearClientAuth();
+            if (confirmModal) confirmModal.hide();
+            window.location.href = "login-admin.html";
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

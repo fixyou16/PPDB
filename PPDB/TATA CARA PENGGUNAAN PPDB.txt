@@ -1,0 +1,5 @@
+USER / SISWA
+Klik Index untuk awal masuk
+
+ADMIN
+Klik Login_admin untuk awal masuk

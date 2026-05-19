@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengumuman PPDB - SMP Islam Hegarmanah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/logo.jpg" class="rounded-circle" />
+    <meta name="description" content="PPDB Online sekolah - Pendaftaran Siswa Baru Tahun 2025/2026" />
+    <meta name="keywords" content="PPDB, SMP, Pendaftaran, alamat, Sekolah, Siswa Baru" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+  </head>
+  <body>
+    <!-- Header/Navbar -->
+    <header class="headbar bg-white shadow-sm position-sticky top-0 w-100" style="z-index: 1050">
+      <div class="container-fluid headbar-content d-flex align-items-center justify-content-between py-2">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn sidebar-toggle-btn me-2 d-flex align-items-center" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+            <i class="fas fa-bars lg-2"></i>
+          </button>
+        </div>
+        <div class="dropdown">
+          <button class="btn user-dropdown-toggle d-flex align-items-center px-2 py-1" type="button" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="user-avatar me-2">
+              <img src="https://ui-avatars.com/api/?name=PPDB&background=6a5acd&color=fff&rounded=true&size=48" alt="User Avatar" />
+            </span>
+            <span class="user-name d-none d-md-inline fw-semibold" style="color: #f7f7f7">Masuk</span>
+            <i class="fa-solid fa-chevron-down lg-2" style="color: #ebebeb"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu shadow" aria-labelledby="dropdownUser">
+            <li>
+              <a class="dropdown-item py-2 px-3" href="login.html"><i class="fa-solid fa-sign-in-alt me-2"></i>Masuk Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel" style="z-index: 12000">
+      <div class="offcanvas-header border-bottom-0 pb-0" style="background: linear-gradient(135deg, #6a5acd 60%, #395893 100%); border-radius: 0 0 24px 0; box-shadow: 0 2px 12px rgba(106, 90, 205, 0.08)">
+        <div class="w-100 d-flex flex-column align-items-center py-3" style="gap: 6px">
+          <div style="background: rgba(255, 255, 255, 0.13); border-radius: 18px; padding: 10px 18px 6px 18px; box-shadow: 0 2px 12px rgba(106, 90, 205, 0.1); display: flex; flex-direction: column; align-items: center">
+            <img src="img/logo.jpg" alt="Logo Sekolah" style="width: 62px; height: 62px; border-radius: 16px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(106, 90, 205, 0.1); margin-bottom: 4px; object-fit: cover; background: #fff" />
+            >
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0 pt-2" style="background: linear-gradient(135deg, #f8f9fa 60%, #e6e6fa 100%); min-height: 100vh">
+        <nav class="w-100">
+          <ul class="nav flex-column w-100 pt-3">
+            <li class="nav-item w-100 mb-2">
+              <a href="index.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #6a5acd; font-weight: 600; background: rgba(106, 90, 205, 0.08); border-radius: 8px">
+                <i class="fas fa-home me-2"></i> Home
+              </a>
+            </li>
+            <li class="nav-item w-100 mb-2">
+              <a href="ppdb.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #395893; font-weight: 600"><i class="fas fa-sync-alt me-2"></i> Daftar Sekarang</a>
+            </li>
+            <li class="nav-item w-100 mb-2">
+              <a href="data-sudah-daftar.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #395893; font-weight: 600"><i class="fas fa-users me-2"></i> Data Sudah Daftar</a>
+            </li>
+            <li class="nav-item w-100 mb-2">
+              <a href="pengumuman.html" class="nav-link px-4 py-2 sidebar-link d-flex align-items-center" style="font-size: 1.08rem; color: #395893; font-weight: 600"><i class="fas fa-bullhorn me-2"></i> Pengumuman</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="w-100 text-center mt-4 pb-3" style="font-size: 0.95rem; color: #6a5acd; opacity: 0.7">
+          <i class="fas fa-envelope me-2"></i>ppdb@SMPIslamHegarmanah.sch.id<br />
+          <i class="fas fa-phone me-2"></i>0812-3456-7890
+        </div>
+      </div>
+    </div>
+    <main>
+      <section class="fade-in" style="padding: 40px 0 0 0">
+        <div class="container">
+          <h2 class="mb-4 text-center" style="color: #395893; font-weight: 700"><i class="fas fa-bullhorn me-2"></i>Pengumuman PPDB SMAN</h2>
+          <p class="text-center small text-muted mb-3">
+            Halaman ini berisi pengumuman publik dan umum (jadwal, pengumuman massal, tata-cara). Untuk melihat hasil seleksi per peserta (lulus / belum lulus), gunakan halaman <a href="pengumuman2.html">Pengumuman Hasil Seleksi</a> atau
+            masuk ke <a href="data-sudah-daftar.html">Data Sudah Daftar</a>.
+          </p>
+          <div class="card shadow-sm p-3 p-md-4 mb-4" style="border-radius: 18px; background: #fff; max-width: 900px; margin: 0 auto">
+            <ul class="timeline-pengumuman list-unstyled mb-0">
+              <li class="mb-4">
+                <div class="timeline-dot bg-primary"></div>
+                <div class="timeline-content">
+                  <h5 class="mb-1" style="color: #395893; font-weight: 600">Pengumuman Hasil Seleksi PPDB 2025</h5>
+                  <div class="small text-muted mb-1"><i class="fa-regular fa-calendar me-1"></i>11 September 2025</div>
+                  <div>
+                    Selamat kepada calon peserta didik yang dinyatakan <span class="badge bg-success">DITERIMA</span> di SMP Islam Hegarmanah. Silakan cek status pendaftaran Anda di menu <b>Data Sudah Daftar</b> atau login ke akun
+                    masing-masing.
+                  </div>
+                </div>
+              </li>
+              <li class="mb-4">
+                <div class="timeline-dot bg-warning"></div>
+                <div class="timeline-content">
+                  <h5 class="mb-1" style="color: #395893; font-weight: 600">Jadwal Daftar Ulang</h5>
+                  <div class="small text-muted mb-1"><i class="fa-regular fa-calendar me-1"></i>13-17 September 2025</div>
+                  <div>Peserta yang <span class="badge bg-success">DITERIMA</span> wajib melakukan daftar ulang SMP Islam Hegarmanah pada tanggal yang telah ditentukan dengan membawa dokumen asli dan fotokopi persyaratan.</div>
+                </div>
+              </li>
+              <li class="mb-4">
+                <div class="timeline-dot bg-info"></div>
+                <div class="timeline-content">
+                  <h5 class="mb-1" style="color: #395893; font-weight: 600">Masa Pengenalan Lingkungan Sekolah (MPLS)</h5>
+                  <div class="small text-muted mb-1"><i class="fa-regular fa-calendar me-1"></i>22-24 Juli 2025</div>
+                  <div>MPLS wajib diikuti oleh seluruh peserta didik baru. Informasi detail jadwal dan perlengkapan akan diumumkan lebih lanjut.</div>
+                </div>
+              </li>
+              <li>
+                <div class="timeline-dot bg-secondary"></div>
+                <div class="timeline-content">
+                  <h5 class="mb-1" style="color: #395893; font-weight: 600">Informasi Penting Lainnya</h5>
+                  <div class="small text-muted mb-1"><i class="fa-regular fa-calendar me-1"></i>Update Berkala</div>
+                  <div>Selalu pantau website resmi PPDB SMAN Contoh untuk update pengumuman terbaru. Jika ada pertanyaan, silakan hubungi panitia melalui kontak yang tersedia.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container text-center">
+        <div class="footer-links mb-2">
+          <a href="mailto:ppdb@smancontoh.sch.id"><i class="fas fa-envelope me-1"></i> Email</a>
+          <a href="https://maps.app.goo.gl/2Qw2Qw2Qw2Qw2Qw2A" target="_blank"><i class="fas fa-map-marker-alt me-1"></i> Lokasi</a>
+          <a href="https://instagram.com/smancontoh" target="_blank"><i class="fab fa-instagram me-1"></i> Instagram</a>
+        </div>
+        <div class="mb-1">Alamat Kp Cilubang Rt.01/Rw.10 Desa Hegarmanah Kecamatan Cicantayan Kabupaten Sukabumi</div>
+        <p class="mb-0">Copyright © 2025 PPDB</p>
+      </div>
+    </footer>
+    <a href="https://wa.me/6281234567890" class="wa-float-bubble" target="_blank" aria-label="Chat via WhatsApp">
+      <span class="wa-bubble-icon"><i class="fab fa-whatsapp"></i></span>
+      <span class="wa-bubble-text">
+        Hubungi Kami Disini<br />
+        <span class="wa-bubble-sub">via WhatsApp</span>
+      </span>
+    </a>
+    <style>
+      .timeline-pengumuman {
+        position: relative;
+        padding-left: 24px;
+      }
+      .timeline-pengumuman .timeline-dot {
+        position: absolute;
+        left: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        top: 8px;
+        box-shadow: 0 2px 8px rgba(106, 90, 205, 0.1);
+      }
+      .timeline-pengumuman li {
+        position: relative;
+        padding-left: 32px;
+      }
+      .timeline-pengumuman li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 22px;
+        width: 2px;
+        height: calc(100% - 22px);
+        background: #e6e6fa;
+      }
+      .timeline-content {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 16px 18px 12px 18px;
+        box-shadow: 0 1px 8px rgba(106, 90, 205, 0.04);
+      }
+      @media (max-width: 600px) {
+        .timeline-content {
+          padding: 12px 8px 8px 12px;
+        }
+        .timeline-pengumuman {
+          padding-left: 14px;
+        }
+        .timeline-pengumuman li {
+          padding-left: 22px;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

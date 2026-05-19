@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Head content (sama seperti dashboard.html) -->
+    <title>Upload Dokumen - PPDB SMP Islam Hegarmanah</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/logo.jpg" class="rounded-circle" />
+    <meta name="description" content="PPDB Online sekolah - Pendaftaran Siswa Baru Tahun 2025/2026" />
+    <meta name="keywords" content="PPDB, SMP, Pendaftaran, alamat, Sekolah, Siswa Baru" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style2.css" />
+  </head>
+  <div class="floating-container">
+  <div class="floating-button">
+    <i class="bi bi-question-lg"></i> <!-- Ikon utama (tanda tanya) -->
+    <i class="bi bi-x-lg"></i>       <!-- Ikon saat menu terbuka (silang) -->
+  </div>
+  <div class="floating-options">
+    <a href="https://wa.me/6281234567890" target="_blank" class="option-item">
+      <span>Hubungi WhatsApp</span>
+      <i class="bi bi-whatsapp"></i>
+    </a>
+    <a href="panduan.html" class="option-item">
+      <span>Lihat Panduan</span>
+      <i class="bi bi-book-half"></i>
+    </a>
+    <a href="faq.html" class="option-item">
+      <span>Tanya Jawab (FAQ)</span>
+      <i class="bi bi-chat-left-dots-fill"></i>
+    </a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const floatingContainer = document.querySelector('.floating-container');
+    const floatingButton = document.querySelector('.floating-button');
+
+    if (floatingButton) {
+      floatingButton.addEventListener('click', () => {
+        floatingContainer.classList.toggle('active');
+      });
+    }
+  });
+</script>
+  <body>
+    <!-- Sidebar (salin dari dashboard.html, ubah .active ke link Upload) -->
+    <nav id="sidebar" class="d-flex flex-column p-3">
+      <div class="sidebar-header">
+        <h5 class="text-white"><i class="bi bi-moon-stars-fill me-2"></i>PPDB <br />SMP ISLAM<br />HEGARAMANAH</h5>
+      </div>
+      <ul class="nav nav-pills flex-column my-3">
+        <li class="nav-item mb-2">
+          <a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="formulir.html" class="nav-link"><i class="bi bi-card-list me-2"></i> Formulir</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="upload.html" class="nav-link active"><i class="bi bi-file-earmark-arrow-up me-2"></i> Upload Dokumen</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="pengumuman2.html" class="nav-link"><i class="bi bi-megaphone me-2"></i> Pengumuman</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="cetak.html" class="nav-link"><i class="bi bi-printer me-2"></i> Cetak Berkas</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="settings.html" class="nav-link"><i class="bi bi-gear-fill me-2"></i> Pengaturan</a>
+        </li>
+      </ul>
+      <div class="mt-auto">
+        <hr class="text-secondary" />
+        <div class="d-grid px-2 mb-3">
+          <button type="button" class="btn btn-outline-light logout" data-logout-target="index.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</button>
+        </div>
+      </div>
+    </nav>
+      <main class="content">
+      <!-- Header Ramping -->
+      <header class="content-header">
+        <div class="header-title">
+          <!-- Judul dan Breadcrumb tetap sama, sesuaikan per halaman -->
+          <h1 class="h3">Dashboard</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="#">Portal PPDB</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- Bagian Aksi Header yang Diperbarui -->
+        <div class="header-actions">
+          <div class="notification-bell">
+            <i class="bi bi-bell-fill"></i>
+            <span class="badge rounded-pill bg-danger">3</span>
+          </div>
+          <div class="vr"></div>
+
+          <div class="dropdown">
+            <a id="profileDropdown" href="#" class="header-profile text-decoration-none" aria-haspopup="true" aria-expanded="false">
+              <i class="bi bi-person-circle fs-4"></i>
+              <strong>Nama Siswa</strong>
+            </a>
+          </div>
+        </div>
+      </header>
+    <!-- Konten Utama -->
+    <div class="content">
+      <h1 class="h3 mb-4">Upload Dokumen Persyaratan</h1>
+      <div class="card">
+        <div class="card-body p-4">
+          <div class="upload-grid mb-4">
+            <div class="row g-3">
+              <!-- Each column for a required document -->
+              <div class="col-md-6">
+                <label class="form-label">1. Kartu Keluarga (KK)</label>
+                <input type="file" id="fileKK" class="form-control file-input" accept=".pdf,image/*" />
+                <div class="small text-muted mt-1">Format: PDF / JPG / PNG • Max 5 MB</div>
+                <div id="previewKK" class="mt-2"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">2. Akta Kelahiran</label>
+                <input type="file" id="fileAkta" class="form-control file-input" accept=".pdf,image/*" />
+                <div class="small text-muted mt-1">Format: PDF / JPG / PNG • Max 5 MB</div>
+                <div id="previewAkta" class="mt-2"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">3. Rapor Sekolah</label>
+                <input type="file" id="fileRapor" class="form-control file-input" accept=".pdf,image/*" />
+                <div class="small text-muted mt-1">Format: PDF / JPG / PNG • Max 5 MB</div>
+                <div id="previewRapor" class="mt-2"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">4. Sertifikat Prestasi (Opsional)</label>
+                <input type="file" id="fileSertifikat" class="form-control file-input" accept=".pdf,image/*" />
+                <div class="small text-muted mt-1">Format: PDF / JPG / PNG • Max 5 MB</div>
+                <div id="previewSertifikat" class="mt-2"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">5. Surat Sehat</label>
+                <input type="file" id="fileSuratSehat" class="form-control file-input" accept=".pdf,image/*" />
+                <div class="small text-muted mt-1">Format: PDF / JPG / PNG • Max 5 MB</div>
+                <div id="previewSuratSehat" class="mt-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-primary" id="saveAllBtn"><i class="bi bi-save me-2"></i>Simpan Berkas</button>
+            <button class="btn btn-outline-secondary" id="loadAllBtn"><i class="bi bi-folder2-open me-2"></i>Muat Berkas Tersimpan</button>
+            <button class="btn btn-outline-danger ms-auto" id="clearAllBtn"><i class="bi bi-trash3 me-2"></i>Hapus Semua Berkas</button>
+          </div>
+
+          <div class="mt-3" id="uploadStatus"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="confirmLogoutModal" tabindex="-1" aria-labelledby="confirmLogoutLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="confirmLogoutLabel">Konfirmasi Logout</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">Apakah Anda yakin ingin keluar dari akun ini?</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="logoutCancelBtn">Tidak</button>
+            <button type="button" class="btn btn-danger" id="logoutConfirmBtn">Ya, Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Logout confirmation and handler for admin sidebar — initialize after DOM is ready
+      document.addEventListener("DOMContentLoaded", function () {
+        const logoutButtons = document.querySelectorAll(".logout");
+        const confirmModalEl = document.getElementById("confirmLogoutModal");
+        let confirmModal = null;
+        if (confirmModalEl && typeof bootstrap !== "undefined" && bootstrap.Modal) {
+          confirmModal = new bootstrap.Modal(confirmModalEl);
+        }
+
+        function clearClientAuth() {
+          try {
+            sessionStorage.clear();
+            localStorage.removeItem("auth");
+            localStorage.removeItem("user");
+          } catch (err) {
+            console.warn("Error clearing storage during logout:", err);
+          }
+        }
+
+        function handleLogoutClick(e) {
+          e.preventDefault();
+          if (confirmModal) {
+            confirmModal.show();
+          } else {
+            // Fallback: if modal not available, ask a simple confirm
+            if (window.confirm("Apakah Anda yakin ingin keluar dari akun ini?")) {
+              clearClientAuth();
+              window.location.href = "index.html";
+            }
+          }
+        }
+
+        logoutButtons.forEach((btn) => btn.addEventListener("click", handleLogoutClick));
+
+        const confirmBtn = document.getElementById("logoutConfirmBtn");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", function () {
+            clearClientAuth();
+            if (confirmModal) confirmModal.hide();
+            window.location.href = "index.html";
+          });
+        }
+      });
+
+      // --- Upload handling with validation and IndexedDB storage ---
+      (function () {
+        const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+        const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
+
+        function $(id) { return document.getElementById(id); }
+
+        // Simple helper to display status
+        function setStatus(html) {
+          const el = $('uploadStatus');
+          if (el) el.innerHTML = html;
+        }
+
+        // IndexedDB wrapper
+        const DB_NAME = 'ppdbUploads';
+        const DB_STORE = 'files';
+        let db = null;
+
+        function openDB() {
+          return new Promise((resolve, reject) => {
+            if (db) return resolve(db);
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              const _db = e.target.result;
+              if (!_db.objectStoreNames.contains(DB_STORE)) {
+                _db.createObjectStore(DB_STORE, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = function (e) { db = e.target.result; resolve(db); };
+            req.onerror = function (e) { reject(e.target.error); };
+          });
+        }
+
+        function saveFileToDB(field, file, regNumber) {
+          return openDB().then((db) => new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            const store = tx.objectStore(DB_STORE);
+            const id = `${field}_${Date.now()}`;
+            const record = { id, field, regNumber: regNumber || null, name: file.name, size: file.size, type: file.type, file };
+            const req = store.put(record);
+            req.onsuccess = () => resolve(record);
+            req.onerror = (e) => reject(e.target.error);
+          }));
+        }
+
+        function getAllFilesFromDB() {
+          return openDB().then((db) => new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, 'readonly');
+            const store = tx.objectStore(DB_STORE);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = (e) => reject(e.target.error);
+          }));
+        }
+
+        function clearAllFilesDB() {
+          return openDB().then((db) => new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            const store = tx.objectStore(DB_STORE);
+            const req = store.clear();
+            req.onsuccess = () => resolve();
+            req.onerror = (e) => reject(e.target.error);
+          }));
+        }
+
+        function validateFile(file) {
+          if (!file) return 'File tidak dipilih.';
+          if (file.size > MAX_SIZE) return `Ukuran file terlalu besar (${(file.size/1024/1024).toFixed(2)} MB). Maks ${MAX_SIZE/1024/1024} MB.`;
+          if (!ALLOWED_TYPES.includes(file.type)) return 'Tipe file tidak didukung. Gunakan PDF, JPG, atau PNG.';
+          return null;
+        }
+
+        function previewFile(field, file) {
+          const container = $('preview' + field);
+          if (!container) return;
+          container.innerHTML = '';
+          const err = validateFile(file);
+          if (err) {
+            container.innerHTML = `<div class="text-danger small">${err}</div>`;
+            return;
+          }
+          const row = document.createElement('div');
+          row.className = 'd-flex align-items-center gap-2';
+          if (file.type.startsWith('image/')) {
+            const img = document.createElement('img');
+            img.style.width = '80px';
+            img.style.height = 'auto';
+            img.style.borderRadius = '6px';
+            const reader = new FileReader();
+            reader.onload = function (e) { img.src = e.target.result; };
+            reader.readAsDataURL(file);
+            row.appendChild(img);
+          }
+          const info = document.createElement('div');
+          info.innerHTML = `<div><strong>${file.name}</strong></div><div class="small text-muted">${(file.size/1024).toFixed(0)} KB • ${file.type}</div>`;
+          row.appendChild(info);
+          container.appendChild(row);
+        }
+
+        // Wire input change
+        const mappings = [
+          ['KK', 'fileKK'],
+          ['Akta', 'fileAkta'],
+          ['Rapor', 'fileRapor'],
+          ['Sertifikat', 'fileSertifikat'],
+          ['SuratSehat', 'fileSuratSehat']
+        ];
+
+        mappings.forEach(([field, inputId]) => {
+          const input = $(inputId);
+          if (!input) return;
+          input.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            previewFile(field, file);
+          });
+        });
+
+        // Save all selected files to IndexedDB
+        $('saveAllBtn').addEventListener('click', async function () {
+          setStatus('Menyimpan berkas...');
+          try {
+            // determine regNumber to associate files with
+            let regNumber = localStorage.getItem('pendaftarRegNumber') || '';
+            if (!regNumber) {
+              regNumber = prompt('Masukkan No. Registrasi pendaftar (mis. PPDB-2025-1234) jika ingin mengaitkan berkas:');
+              if (!regNumber) regNumber = null;
+            }
+            let saved = 0;
+            for (const [field, inputId] of mappings) {
+              const input = $(inputId);
+              if (!input || !input.files || !input.files[0]) continue;
+              const file = input.files[0];
+              const err = validateFile(file);
+              if (err) { setStatus(`<div class="text-danger">Gagal: ${field} — ${err}</div>`); return; }
+              await saveFileToDB(field, file, regNumber);
+              saved++;
+            }
+            setStatus(`<div class="text-success">Selesai menyimpan ${saved} berkas ke penyimpanan browser.</div>`);
+          } catch (e) {
+            console.error(e);
+            setStatus('<div class="text-danger">Terjadi kesalahan saat menyimpan berkas.</div>');
+          }
+        });
+
+        // Load all stored files and show list
+        $('loadAllBtn').addEventListener('click', async function () {
+          setStatus('Memuat berkas dari penyimpanan...');
+          try {
+            const files = await getAllFilesFromDB();
+            if (!files.length) { setStatus('<div class="text-muted">Tidak ada berkas tersimpan.</div>'); return; }
+            // Clear previews
+            mappings.forEach(([field]) => { const c = $('preview' + field); if (c) c.innerHTML = ''; });
+            files.forEach(rec => {
+              // create object URL
+              const blob = rec.file;
+              const url = URL.createObjectURL(blob);
+              const container = $('preview' + rec.field);
+              if (!container) return;
+              const row = document.createElement('div');
+              row.className = 'd-flex align-items-center gap-2';
+              if (rec.type.startsWith('image/')) {
+                const img = document.createElement('img'); img.style.width='80px'; img.style.borderRadius='6px'; img.src = url; row.appendChild(img);
+              }
+              const info = document.createElement('div');
+              info.innerHTML = `<div><strong>${rec.name}</strong></div><div class="small text-muted">${(rec.size/1024).toFixed(0)} KB • ${rec.type}</div>`;
+              row.appendChild(info);
+              container.appendChild(row);
+            });
+            setStatus(`<div class="text-success">Memuat ${files.length} berkas dari penyimpanan.</div>`);
+          } catch (e) {
+            console.error(e);
+            setStatus('<div class="text-danger">Gagal memuat berkas dari penyimpanan.</div>');
+          }
+        });
+
+        // Clear all stored files
+        $('clearAllBtn').addEventListener('click', async function () {
+          if (!confirm('Hapus semua berkas yang tersimpan di browser?')) return;
+          try {
+            await clearAllFilesDB();
+            mappings.forEach(([field]) => { const c = $('preview' + field); if (c) c.innerHTML = ''; const input = $( 'file' + field); if (input) input.value = ''; });
+            setStatus('<div class="text-success">Semua berkas tersimpan telah dihapus.</div>');
+          } catch (e) {
+            console.error(e);
+            setStatus('<div class="text-danger">Gagal menghapus berkas.</div>');
+          }
+        });
+
+      })();
+    </script>
+  </body>
+</html>

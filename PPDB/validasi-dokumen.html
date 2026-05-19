@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validasi Dokumen - Admin PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/logo.jpg" class="rounded-circle" />
+    <meta name="description" content="PPDB Online sekolah - Pendaftaran Siswa Baru Tahun 2025/2026" />
+    <meta name="keywords" content="PPDB, SMP, Pendaftaran, alamat, Sekolah, Siswa Baru" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style2.css" />
+    <link rel="icon" type="image/jpg" href="img/logo.jpg" class="rounded-circle" />
+  </head>
+  <body class="admin-theme">
+    <!-- SIDEBAR ADMIN -->
+    <nav id="sidebar" class="d-flex flex-column p-3">
+      <div class="sidebar-header">
+        <h4 class="text-white"><i class="bi bi-shield-lock-fill me-2"></i>Admin Panel</h4>
+      </div>
+      <ul class="nav nav-pills flex-column my-3">
+        <li class="nav-item mb-2">
+          <a href="admin.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="manajemen-pendaftar.html" class="nav-link"><i class="bi bi-people-fill me-2"></i> Manajemen Pendaftar</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="validasi-dokumen.html" class="nav-link active"><i class="bi bi-file-earmark-check-fill me-2"></i> Validasi Dokumen</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="kelola-pengumuman.html" class="nav-link"><i class="bi bi-megaphone-fill me-2"></i> Kelola Pengumuman</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="export-data.html" class="nav-link"><i class="bi bi-download me-2"></i> Export Data</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="pengaturan.html" class="nav-link"><i class="bi bi-gear-fill me-2"></i> Pengaturan</a>
+        </li>
+      </ul>
+      <div class="mt-auto">
+        <hr class="text-secondary" />
+        <div class="d-grid px-2 mb-3">
+          <button type="button" class="btn btn-outline-light logout" data-logout-target="login-admin.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="content">
+      <header class="content-header">
+        <div class="header-title">
+          <h1 class="h3">Validasi Dokumen Pendaftar</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="admin.html">Dashboard</a></li>
+              <li class="breadcrumb-item active">Validasi</li>
+            </ol>
+          </nav>
+        </div>
+      </header>
+
+      <div class="row">
+        <!-- Kolom Kiri: Antrian Pendaftar -->
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Data Pendaftar</h5>
+              <small class="text-muted">Pilih pendaftar untuk lihat berkas</small>
+            </div>
+            <div class="card-body">
+              <select id="registrantSelect" class="form-select mb-2">
+                <option value="">-- Pilih Pendaftar --</option>
+              </select>
+              <div id="pendaftarList" class="list-group list-group-flush">
+                <div class="list-group-item text-muted text-center py-4">Memuat data...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Kolom Kanan: Detail Dokumen -->
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header bg-white">
+              <h5 class="mb-0">Detail Pendaftar: <span id="detailName">-</span></h5>
+            </div>
+            <div class="card-body">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label"><strong>Nama Pendaftar:</strong></label>
+                  <p id="detailApplicant">-</p>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"><strong>Hubungan:</strong></label>
+                  <p id="detailRelation">-</p>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"><strong>Asal Sekolah:</strong></label>
+                  <p id="detailSchool">-</p>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"><strong>No. WhatsApp:</strong></label>
+                  <p id="detailPhone">-</p>
+                </div>
+              </div>
+              <hr />
+              <h6>Verifikasi Dokumen</h6>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div><i class="bi bi-file-earmark-text me-2"></i>Kartu Keluarga</div>
+                  <div><button class="btn btn-sm btn-outline-success" onclick="approveDoc('kk')">Setujui</button><button class="btn btn-sm btn-outline-danger ms-2" onclick="rejectDoc('kk')">Tolak</button></div>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div><i class="bi bi-file-earmark-person me-2"></i>Akta Kelahiran</div>
+                  <div><button class="btn btn-sm btn-outline-success" onclick="approveDoc('akta')">Setujui</button><button class="btn btn-sm btn-outline-danger ms-2" onclick="rejectDoc('akta')">Tolak</button></div>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div><i class="bi bi-file-earmark-text me-2"></i>Rapor</div>
+                  <div><button class="btn btn-sm btn-outline-success" onclick="approveDoc('rapor')">Setujui</button><button class="btn btn-sm btn-outline-danger ms-2" onclick="rejectDoc('rapor')">Tolak</button></div>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div><i class="bi bi-trophy me-2"></i>Sertifikat Prestasi</div>
+                  <div><button class="btn btn-sm btn-outline-success" onclick="approveDoc('sertifikat')">Setujui</button><button class="btn btn-sm btn-outline-danger ms-2" onclick="rejectDoc('sertifikat')">Tolak</button></div>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <div><i class="bi bi-file-earmark-medical me-2"></i>Surat Sehat</div>
+                  <div><button class="btn btn-sm btn-outline-success" onclick="approveDoc('sehat')">Setujui</button><button class="btn btn-sm btn-outline-danger ms-2" onclick="rejectDoc('sehat')">Tolak</button></div>
+                </li>
+              </ul>
+              <hr />
+              <h6>Preview Berkas yang Diupload</h6>
+              <div class="row g-3 mb-3" id="docPreviews">
+                <div class="col-md-6" id="preview-col-kk"></div>
+                <div class="col-md-6" id="preview-col-akta"></div>
+                <div class="col-md-6" id="preview-col-rapor"></div>
+                <div class="col-md-6" id="preview-col-sertifikat"></div>
+                <div class="col-md-6" id="preview-col-sehat"></div>
+              </div>
+              <hr />
+              <div class="text-end"><button class="btn btn-primary" onclick="saveStatus()">Simpan Status</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="modal fade" id="confirmLogoutModal" tabindex="-1" aria-labelledby="confirmLogoutLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="confirmLogoutLabel">Konfirmasi Logout</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">Apakah Anda yakin ingin keluar dari akun ini?</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="logoutCancelBtn">Tidak</button>
+            <button type="button" class="btn btn-danger" id="logoutConfirmBtn">Ya, Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let docStatus = {};
+
+      function loadPendaftarData() {
+        // Try to populate from a list stored in localStorage (pendaftarList)
+        const listRaw = localStorage.getItem("pendaftarList");
+        let list = null;
+        try {
+          list = listRaw ? JSON.parse(listRaw) : null;
+        } catch (err) {
+          list = null;
+        }
+
+        const select = document.getElementById("registrantSelect");
+        const container = document.getElementById("pendaftarList");
+        container.innerHTML = "";
+
+        if (list && Array.isArray(list) && list.length) {
+          // populate selector and list
+          list.forEach((item) => {
+            const displayName = item.name || item.studentName || item.fullName || item.pendaftarName || "Tanpa Nama";
+            const reg = item.regNumber || item.registrationNumber || item.noRegistrasi || "";
+            const opt = document.createElement("option");
+            opt.value = reg || displayName;
+            opt.textContent = `${displayName} ${reg ? "• " + reg : ""}`;
+            select.appendChild(opt);
+
+            const a = document.createElement("a");
+            a.href = "#";
+            a.className = "list-group-item list-group-item-action";
+            a.innerHTML = `
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1">${displayName}</h6>
+                <small>${reg || ""}</small>
+              </div>
+              <p class="mb-1"><small>${item.applicant || item.parentName || ""}</small></p>
+            `;
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+              select.value = reg || displayName;
+              showRegistrantDetails(item);
+              loadUploadedFilesPreview(reg || null);
+            });
+            container.appendChild(a);
+          });
+          // auto-select first
+          const first = list[0];
+          select.value = first.regNumber || first.registrationNumber || first.noRegistrasi || first.name || first.studentName || first.pendaftarName;
+          showRegistrantDetails(first);
+          loadUploadedFilesPreview(select.value || null);
+        } else {
+          // Fallback to single pendaftar keys
+          const applicant = localStorage.getItem("pendaftarApplicant") || "";
+          const relation = localStorage.getItem("pendaftarRelation") || "";
+          const studentName = localStorage.getItem("pendaftarName") || "";
+          const school = localStorage.getItem("pendaftarSchool") || "";
+          const phone = localStorage.getItem("pendaftarPhone") || "";
+          const regNumber = localStorage.getItem("pendaftarRegNumber") || "PPDB-2025-" + Math.floor(1000 + Math.random() * 9000);
+
+          if (!applicant || !studentName) {
+            container.innerHTML = '<div class="list-group-item text-muted text-center py-4">Belum ada data pendaftar</div>';
+            return;
+          }
+
+          const relationMap = {
+            ayah: "Ayah",
+            ibu: "Ibu",
+            wali: "Wali",
+            kakak: "Kakak",
+            adik: "Adik",
+            paman: "Paman",
+            bibi: "Bibi",
+            kakek: "Kakek",
+            nenek: "Nenek",
+            lainnya: "Lainnya",
+          };
+          const relationDisplay = relationMap[relation] || relation;
+
+          container.innerHTML = `
+            <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1">${studentName}</h6>
+                <small>${regNumber}</small>
+              </div>
+              <p class="mb-1"><small>${applicant} (${relationDisplay})</small></p>
+            </a>
+          `;
+
+          // Populate detail
+          const fallbackItem = { name: studentName, applicant, relation: relationDisplay, school, phone, regNumber };
+          showRegistrantDetails(fallbackItem);
+          // set selector to this single value
+          const opt = document.createElement("option");
+          opt.value = regNumber;
+          opt.textContent = `${studentName} • ${regNumber}`;
+          select.appendChild(opt);
+          select.value = regNumber;
+          loadUploadedFilesPreview(regNumber);
+        }
+
+        // when selection changes
+        select.addEventListener("change", function () {
+          const val = this.value;
+          if (!val) return;
+          // try find in list
+          let found = null;
+          if (list && list.length) {
+            found = list.find((it) => (it.regNumber || it.registrationNumber || it.noRegistrasi || it.name) === val);
+          }
+          if (found) {
+            showRegistrantDetails(found);
+            loadUploadedFilesPreview(found.regNumber || found.registrationNumber || found.noRegistrasi || null);
+          } else {
+            // fallback: load by regNumber
+            showRegistrantDetails({ name: val, regNumber: val });
+            loadUploadedFilesPreview(val);
+          }
+        });
+      }
+
+      function showRegistrantDetails(item) {
+        const displayName = item.name || item.studentName || item.pendaftarName || "-";
+        const applicant = item.applicant || item.parentName || "-";
+        const relation = item.relation || item.relationDisplay || "-";
+        const school = item.school || "-";
+        const phone = item.phone || item.phoneNumber || item.noTelp || "-";
+        const reg = item.regNumber || item.registrationNumber || item.noRegistrasi || "";
+
+        document.getElementById("detailName").textContent = displayName;
+        document.getElementById("detailApplicant").textContent = applicant;
+        document.getElementById("detailRelation").textContent = relation;
+        document.getElementById("detailSchool").textContent = school;
+        document.getElementById("detailPhone").innerHTML = phone ? `<a href="https://wa.me/${phone.replace(/^0/, "62")}" target="_blank">${phone}</a>` : "-";
+      }
+
+      function approveDoc(docType) {
+        docStatus[docType] = "approved";
+        alert(`Dokumen ${docType.toUpperCase()} disetujui`);
+      }
+
+      function rejectDoc(docType) {
+        docStatus[docType] = "rejected";
+        alert(`Dokumen ${docType.toUpperCase()} ditolak`);
+      }
+
+      function saveStatus() {
+        const applicant = localStorage.getItem("pendaftarApplicant");
+        const studentName = localStorage.getItem("pendaftarName");
+        const phone = localStorage.getItem("pendaftarPhone");
+        const regNumber = localStorage.getItem("pendaftarRegNumber") || "PPDB-2025-" + Math.floor(1000 + Math.random() * 9000);
+        const password = localStorage.getItem("pendaftarPassword") || Math.random().toString(36).slice(-8).toUpperCase();
+
+        const approvedCount = Object.values(docStatus).filter((v) => v === "approved").length;
+        const rejectedCount = Object.values(docStatus).filter((v) => v === "rejected").length;
+
+        localStorage.setItem("docVerificationStatus", JSON.stringify(docStatus));
+
+        // Check if all documents approved
+        if (approvedCount === 5) {
+          if (confirm("✅ Semua dokumen disetujui! Kirim kredensial ke WhatsApp pendaftar?")) {
+            const phoneForWa = phone.replace(/^0/, "62");
+            const waMessage =
+              `Assalamu'alaikum ${applicant},%0A%0A` +
+              `🎉 Selamat! Data pendaftaran ${studentName} telah LENGKAP dan DIVERIFIKASI oleh panitia.%0A%0A` +
+              `Berikut adalah kredensial akun Anda:%0A` +
+              `👤 Username: ${regNumber}%0A` +
+              `🔐 Password: ${password}%0A%0A` +
+              `Silakan login di web PPDB untuk melanjutkan proses pengumpulan berkas offline.%0A%0A` +
+              `Terima kasih,%0A` +
+              `Panitia PPDB SMP Islam Hegarmanah`;
+
+            const waUrl = `https://wa.me/${phoneForWa}?text=${encodeURIComponent(waMessage)}`;
+            alert(`✅ Verifikasi dokumen LENGKAP!\n\nPesan akan dikirim ke ${phone}`);
+            window.open(waUrl, "_blank");
+          }
+        } else if (rejectedCount > 0) {
+          if (confirm("❌ Ada dokumen yang ditolak. Kirim informasi penolakan ke WhatsApp?")) {
+            const phoneForWa = phone.replace(/^0/, "62");
+            const rejectedDocs = Object.keys(docStatus)
+              .filter((k) => docStatus[k] === "rejected")
+              .join(", ");
+            const waMessage =
+              `Assalamu'alaikum ${applicant},%0A%0A` +
+              `Mohon maaf, beberapa dokumen pendaftaran ${studentName} belum dapat disetujui.%0A%0A` +
+              `Dokumen yang ditolak: ${rejectedDocs}%0A%0A` +
+              `Silakan periksa kembali dan upload ulang dokumen yang sesuai.%0A%0A` +
+              `Hubungi panitia untuk bantuan:%0A` +
+              `📞 0812-3456-7890%0A` +
+              `📧 ppdb@smphegarmanah.sch.id%0A%0A` +
+              `Terima kasih atas perhatiannya.%0A%0A` +
+              `Panitia PPDB SMP Islam Hegarmanah`;
+
+            const waUrl = `https://wa.me/${phoneForWa}?text=${encodeURIComponent(waMessage)}`;
+            alert(`Pemberitahuan akan dikirim ke ${phone}`);
+            window.open(waUrl, "_blank");
+          }
+        } else {
+          alert("Status verifikasi dokumen disimpan!");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        loadPendaftarData();
+
+        const logoutButtons = document.querySelectorAll(".logout");
+        const confirmModalEl = document.getElementById("confirmLogoutModal");
+        let confirmModal = null;
+        if (confirmModalEl && typeof bootstrap !== "undefined" && bootstrap.Modal) {
+          confirmModal = new bootstrap.Modal(confirmModalEl);
+        }
+
+        function clearClientAuth() {
+          try {
+            sessionStorage.clear();
+            localStorage.removeItem("auth");
+            localStorage.removeItem("user");
+          } catch (err) {
+            console.warn("Error clearing storage during logout:", err);
+          }
+        }
+
+        function handleLogoutClick(e) {
+          e.preventDefault();
+          if (confirmModal) {
+            confirmModal.show();
+          } else {
+            if (window.confirm("Apakah Anda yakin ingin keluar dari akun ini?")) {
+              clearClientAuth();
+              window.location.href = "login-admin.html";
+            }
+          }
+        }
+
+        logoutButtons.forEach((btn) => btn.addEventListener("click", handleLogoutClick));
+
+        const confirmBtn = document.getElementById("logoutConfirmBtn");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", function () {
+            clearClientAuth();
+            if (confirmModal) confirmModal.hide();
+            window.location.href = "login-admin.html";
+          });
+        }
+      });
+
+      // --- IndexedDB helpers to read uploaded files (matching upload.html storage) ---
+      (function () {
+        const DB_NAME = "ppdbUploads";
+        const DB_STORE = "files";
+        let db = null;
+
+        function openDB() {
+          return new Promise((resolve, reject) => {
+            if (db) return resolve(db);
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              const _db = e.target.result;
+              if (!_db.objectStoreNames.contains(DB_STORE)) {
+                _db.createObjectStore(DB_STORE, { keyPath: "id" });
+              }
+            };
+            req.onsuccess = function (e) {
+              db = e.target.result;
+              resolve(db);
+            };
+            req.onerror = function (e) {
+              reject(e.target.error);
+            };
+          });
+        }
+
+        function getAllFilesFromDB() {
+          return openDB().then(
+            (db) =>
+              new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, "readonly");
+                const store = tx.objectStore(DB_STORE);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = (e) => reject(e.target.error);
+              })
+          );
+        }
+
+        window.loadUploadedFilesPreview = async function (filterRegNumber) {
+          try {
+            const files = await getAllFilesFromDB();
+            // clear preview columns
+            const cols = {
+              KK: document.getElementById("preview-col-kk"),
+              Akta: document.getElementById("preview-col-akta"),
+              Rapor: document.getElementById("preview-col-rapor"),
+              Sertifikat: document.getElementById("preview-col-sertifikat"),
+              SuratSehat: document.getElementById("preview-col-sehat"),
+            };
+            Object.values(cols).forEach((c) => {
+              if (c) c.innerHTML = "";
+            });
+
+            if (!files || !files.length) {
+              Object.values(cols).forEach((c) => {
+                if (c) c.innerHTML = '<div class="text-muted small">Belum ada berkas tersimpan</div>';
+              });
+              return;
+            }
+
+            // Optionally filter by registrant number
+            let filtered = files;
+            if (filterRegNumber) {
+              filtered = files.filter((rec) => (rec.regNumber || "") === filterRegNumber);
+            }
+
+            if (!filtered.length) {
+              Object.values(cols).forEach((c) => {
+                if (c) c.innerHTML = '<div class="text-muted small">Belum ada berkas untuk pendaftar ini</div>';
+              });
+              return;
+            }
+
+            // Group by field and show the latest file per field
+            const grouped = {};
+            filtered.forEach((rec) => {
+              if (!rec.field) return;
+              if (!grouped[rec.field]) grouped[rec.field] = [];
+              grouped[rec.field].push(rec);
+            });
+
+            Object.keys(grouped).forEach((field) => {
+              const arr = grouped[field];
+              // sort by id timestamp if present (id like field_timestamp)
+              arr.sort((a, b) => (a.id < b.id ? 1 : -1));
+              const rec = arr[0]; // latest
+              const col = cols[rec.field];
+              if (!col) return;
+              const card = document.createElement("div");
+              card.className = "card p-2 mb-2";
+              const title = document.createElement("div");
+              title.innerHTML = `<strong>${rec.field}</strong> <div class="small text-muted">${rec.name} • ${(rec.size / 1024).toFixed(0)} KB</div>`;
+              card.appendChild(title);
+              const body = document.createElement("div");
+              body.className = "mt-2";
+              if (rec.type && rec.type.startsWith("image/")) {
+                const img = document.createElement("img");
+                img.src = URL.createObjectURL(rec.file);
+                img.style.maxWidth = "180px";
+                img.style.borderRadius = "6px";
+                body.appendChild(img);
+              } else {
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(rec.file);
+                link.target = "_blank";
+                link.className = "btn btn-sm btn-outline-primary";
+                link.textContent = "Buka/Unduh File";
+                body.appendChild(link);
+              }
+              // add a small view details button
+              const infoBtn = document.createElement("button");
+              infoBtn.className = "btn btn-sm btn-outline-secondary ms-2";
+              infoBtn.textContent = "Detail";
+              infoBtn.addEventListener("click", function () {
+                alert(`${rec.name}\nTipe: ${rec.type}\nUkuran: ${(rec.size / 1024).toFixed(1)} KB`);
+              });
+              body.appendChild(infoBtn);
+              card.appendChild(body);
+              col.appendChild(card);
+            });
+          } catch (e) {
+            console.error("Gagal memuat preview berkas:", e);
+          }
+        };
+      })();
+    </script>
+  </body>
+</html>

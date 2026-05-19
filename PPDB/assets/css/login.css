@@ -1,0 +1,147 @@
+:root {
+  --primary-color: #7367f0;
+  --secondary-color: #28c76f;
+  --bg-light: #f8f7fa;
+  --text-dark: #4b4b4b;
+  --text-light: #a0a0a0;
+  --border-color: #ebe9f1;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: url("../../img/smp1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.login-container {
+  max-width: 900px;
+  width: 100%;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.login-illustration {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #a29dff 100%);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.login-illustration img {
+  max-width: 250px;
+  margin-bottom: 2rem;
+}
+.login-illustration h2 {
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+.login-illustration p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.login-form-container {
+  padding: 3rem;
+}
+.login-form-container .logo {
+  display: block;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.login-form-container .logo h3 {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.form-floating > .form-control,
+.form-floating > .form-select {
+  height: calc(3.5rem + 2px);
+  padding: 1rem;
+}
+.form-floating > label {
+  padding: 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(115, 103, 240, 0.1);
+}
+
+.btn-login {
+  background-color: var(--primary-color);
+  border: none;
+  padding: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+.btn-login:hover {
+  background-color: #5e50ee;
+  transform: translateY(-2px);
+}
+
+.info-box {
+  background-color: var(--bg-light);
+  border-left: 4px solid var(--primary-color);
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+}
+@media (max-width: 767.98px) {
+  .login-illustration {
+    display: none;
+  }
+  .login-form-container {
+    padding: 2rem;
+  }
+}
+/* Gaya khusus untuk logo di halaman login */
+.illustration-logo {
+  max-width: 180px; /* Atur ukuran maksimal logo */
+  margin-bottom: 2rem;
+
+  /* 
+    Gunakan drop-shadow untuk memberikan bayangan yang mengikuti
+    bentuk transparan logo, terlihat lebih baik daripada box-shadow.
+  */
+  -webkit-filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.25));
+
+  /* Animasi halus saat halaman dimuat */
+  animation: floatIn 1s ease-out;
+}
+
+/* Keyframes untuk animasi logo */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sedikit penyesuaian pada teks di bawah logo */
+.login-illustration h2 {
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.login-illustration p {
+  font-size: 1rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}

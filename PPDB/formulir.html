@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir - PPDB SMP Islam Hegarmanah</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="icon" type="image/png" href="img/logo.jpg" class="rounded-circle" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/logo.jpg" class="rounded-circle" />
+    <meta name="description" content="PPDB Online sekolah - Pendaftaran Siswa Baru Tahun 2025/2026" />
+    <meta name="keywords" content="PPDB, SMP, Pendaftaran, alamat, Sekolah, Siswa Baru" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style2.css" />
+  </head>
+  <div class="floating-container">
+  <div class="floating-button">
+    <i class="bi bi-question-lg"></i> <!-- Ikon utama (tanda tanya) -->
+    <i class="bi bi-x-lg"></i>       <!-- Ikon saat menu terbuka (silang) -->
+  </div>
+  <div class="floating-options">
+    <a href="https://wa.me/6281234567890" target="_blank" class="option-item">
+      <span>Hubungi WhatsApp</span>
+      <i class="bi bi-whatsapp"></i>
+    </a>
+    <a href="panduan.html" class="option-item">
+      <span>Lihat Panduan</span>
+      <i class="bi bi-book-half"></i>
+    </a>
+    <a href="faq.html" class="option-item">
+      <span>Tanya Jawab (FAQ)</span>
+      <i class="bi bi-chat-left-dots-fill"></i>
+    </a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const floatingContainer = document.querySelector('.floating-container');
+    const floatingButton = document.querySelector('.floating-button');
+
+    if (floatingButton) {
+      floatingButton.addEventListener('click', () => {
+        floatingContainer.classList.toggle('active');
+      });
+    }
+  });
+</script>
+  <body>
+    <nav id="sidebar" class="d-flex flex-column p-3">
+      <div class="sidebar-header">
+        <h5 class="text-white"><i class="bi bi-moon-stars-fill me-2"></i>PPDB <br />SMP ISLAM<br />HEGARAMANAH</h5>
+      </div>
+      <ul class="nav nav-pills flex-column my-3">
+        <li class="nav-item mb-2">
+          <a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="formulir.html" class="nav-link active"><i class="bi bi-card-list me-2"></i> Formulir</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="upload.html" class="nav-link"><i class="bi bi-file-earmark-arrow-up me-2"></i> Upload Dokumen</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="pengumuman2.html" class="nav-link"><i class="bi bi-megaphone me-2"></i> Pengumuman</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="cetak.html" class="nav-link"><i class="bi bi-printer me-2"></i> Cetak Berkas</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a href="settings.html" class="nav-link"><i class="bi bi-gear-fill me-2"></i> Pengaturan</a>
+        </li>
+      </ul>
+      <div class="mt-auto">
+        <hr class="text-secondary" />
+        <div class="d-grid px-2 mb-3">
+          <button type="button" class="btn btn-outline-light logout" data-logout-target="index.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</button>
+        </div>
+      </div>
+    </nav>
+ <main class="content">
+      <!-- Header Ramping -->
+      <header class="content-header">
+        <div class="header-title">
+          <!-- Judul dan Breadcrumb tetap sama, sesuaikan per halaman -->
+          <h1 class="h3">Dashboard</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="#">Portal PPDB</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- Bagian Aksi Header yang Diperbarui -->
+        <div class="header-actions">
+          <div class="notification-bell">
+            <i class="bi bi-bell-fill"></i>
+            <span class="badge rounded-pill bg-danger">3</span>
+          </div>
+          <div class="vr"></div>
+
+          <!-- DROPDOWN PROFIL BARU DENGAN GAYA YANG DISESUAIKAN -->
+          <div class="dropdown">
+            <a href="#" class="header-profile text-decoration-none">
+              <i class="bi bi-person-circle fs-4"></i>
+              <strong>Nama Siswa</strong>
+            </a>
+          </div>
+        </div>
+      </header>
+    <!-- Konten Utama -->
+    <div class="content">
+      <h1 class="h3 mb-4">Formulir Pendaftaran</h1>
+      <div class="card">
+        <div class="card-body p-4">
+          <form id="registrationForm" novalidate>
+            <!-- Registrant relation: siapa yang mendaftarkan -->
+            <div class="mb-4">
+              <label for="registrantRelation" class="form-label">Anda mendaftar sebagai</label>
+              <select id="registrantRelation" class="form-select" required>
+                <option value="" selected disabled>Pilih...</option>
+                <option value="calon">Calon Siswa</option>
+                <option value="ortu">Orang Tua / Wali</option>
+                <option value="saudara">Saudara</option>
+                <option value="kerabat">Kerabat</option>
+                <option value="sekolah">Perwakilan Sekolah</option>
+                <option value="lainnya">Lainnya (sebutkan)</option>
+              </select>
+              <div id="otherRelationWrapper" class="mt-2" style="display:none;">
+                <input type="text" id="otherRelation" class="form-control" placeholder="Sebutkan hubungan (mis. Paman, Bibi, dsb)" />
+              </div>
+            </div>
+            <div class="accordion" id="formAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"><i class="bi bi-person-fill me-2"></i> 1. Data Diri Calon Siswa</button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#formAccordion">
+                  <div class="accordion-body">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="fullName" class="form-label">Nama Lengkap Siswa</label>
+                        <input type="text" class="form-control" id="fullName" value="Nama Siswa" required />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="nisn" class="form-label">NISN (Nomor Induk Siswa Nasional)</label>
+                        <input type="text" class="form-control" id="nisn" required />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="gender" class="form-label">Jenis Kelamin</label>
+                        <select id="gender" class="form-select" required>
+                          <option selected disabled value="">Pilih...</option>
+                          <option>Laki-laki</option>
+                          <option>Perempuan</option>
+                        </select>
+                      </div>
+                      <div class="col-md-3">
+                        <label for="birthPlace" class="form-label">Tempat Lahir</label>
+                        <input type="text" class="form-control" id="birthPlace" required />
+                      </div>
+                      <div class="col-md-3">
+                        <label for="birthDate" class="form-label">Tanggal Lahir</label>
+                        <input type="date" class="form-control" id="birthDate" required />
+                      </div>
+                      <div class="col-12">
+                        <label for="address" class="form-label">Alamat Lengkap Sesuai KK</label>
+                        <textarea class="form-control" id="address" rows="3" required></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo"><i class="bi bi-people-fill me-2"></i> 2. Data Orang Tua / Wali</button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+                  <div class="accordion-body">
+                    <h6 class="mb-3 text-primary">Data Ayah</h6>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="fatherName" class="form-label">Nama Ayah</label>
+                        <input type="text" class="form-control" id="fatherName" required />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="fatherNIK" class="form-label">NIK Ayah</label>
+                        <input type="text" class="form-control" id="fatherNIK" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit NIK" />
+                      </div>
+                      <div class="col-md-4">
+                        <label for="fatherBirthPlace" class="form-label">Tempat Lahir</label>
+                        <input type="text" class="form-control" id="fatherBirthPlace" />
+                      </div>
+                      <div class="col-md-2">
+                        <label for="fatherBirthDate" class="form-label">Tgl Lahir</label>
+                        <input type="date" class="form-control" id="fatherBirthDate" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="fatherJob" class="form-label">Pekerjaan Ayah</label>
+                        <input type="text" class="form-control" id="fatherJob" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="fatherEdu" class="form-label">Pendidikan Terakhir Ayah</label>
+                        <input type="text" class="form-control" id="fatherEdu" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="fatherPhone" class="form-label">No. HP Ayah</label>
+                        <input type="text" class="form-control" id="fatherPhone" inputmode="numeric" pattern="[0-9]+" required placeholder="081234567890" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="fatherIncome" class="form-label">Penghasilan Per Bulan</label>
+                        <input type="text" class="form-control" id="fatherIncome" placeholder="Contoh: Rp 2.000.000" />
+                      </div>
+                    </div>
+                    <hr class="my-4" />
+                    <h6 class="mb-3 text-primary">Data Ibu</h6>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="motherName" class="form-label">Nama Ibu</label>
+                        <input type="text" class="form-control" id="motherName" required />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="motherNIK" class="form-label">NIK Ibu</label>
+                        <input type="text" class="form-control" id="motherNIK" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit NIK" />
+                      </div>
+                      <div class="col-md-4">
+                        <label for="motherBirthPlace" class="form-label">Tempat Lahir</label>
+                        <input type="text" class="form-control" id="motherBirthPlace" />
+                      </div>
+                      <div class="col-md-2">
+                        <label for="motherBirthDate" class="form-label">Tgl Lahir</label>
+                        <input type="date" class="form-control" id="motherBirthDate" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="motherJob" class="form-label">Pekerjaan Ibu</label>
+                        <input type="text" class="form-control" id="motherJob" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="motherEdu" class="form-label">Pendidikan Terakhir Ibu</label>
+                        <input type="text" class="form-control" id="motherEdu" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="motherPhone" class="form-label">No. HP Ibu</label>
+                        <input type="text" class="form-control" id="motherPhone" inputmode="numeric" pattern="[0-9]+" placeholder="081234567890" />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="motherIncome" class="form-label">Penghasilan Per Bulan</label>
+                        <input type="text" class="form-control" id="motherIncome" placeholder="Contoh: Rp 2.000.000" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree"><i class="bi bi-building-fill me-2"></i> 3. Data Sekolah Asal</button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#formAccordion">
+                  <div class="accordion-body">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="schoolOrigin" class="form-label">Nama Sekolah Asal</label>
+                        <input type="text" class="form-control" id="schoolOrigin" value="SD Islam Terpadu Al-Falah" required />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="npsn" class="form-label">NPSN Sekolah Asal</label>
+                        <input type="text" class="form-control" id="npsn" />
+                      </div>
+                      <div class="col-md-12">
+                        <label for="schoolAddress" class="form-label">Alamat Sekolah Asal</label>
+                        <textarea class="form-control" id="schoolAddress" rows="3"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="mt-12 d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                <button type="button" class="btn btn-outline-secondary" id="loadDraftBtn" onclick="loadDraft()"><i class="bi bi-folder2-open me-2"></i>Muat Draft</button>
+                <button type="button" class="btn btn-outline-danger" id="clearDraftBtn" onclick="clearDraft()"><i class="bi bi-trash3 me-2"></i>Hapus Draft</button>
+              </div>
+              <div class="text-end">
+                <button type="submit" class="btn btn-primary btn-lg px-12"><i class="bi bi-check-circle-fill me-2"></i>Simpan</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+     <div class="modal fade" id="confirmLogoutModal" tabindex="-1" aria-labelledby="confirmLogoutLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="confirmLogoutLabel">Konfirmasi Logout</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">Apakah Anda yakin ingin keluar dari akun ini?</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="logoutCancelBtn">Tidak</button>
+            <button type="button" class="btn btn-danger" id="logoutConfirmBtn">Ya, Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Logout confirmation and handler for admin sidebar — initialize after DOM is ready
+      document.addEventListener("DOMContentLoaded", function () {
+        const logoutButtons = document.querySelectorAll(".logout");
+        const confirmModalEl = document.getElementById("confirmLogoutModal");
+        let confirmModal = null;
+        if (confirmModalEl && typeof bootstrap !== "undefined" && bootstrap.Modal) {
+          confirmModal = new bootstrap.Modal(confirmModalEl);
+        }
+
+        function clearClientAuth() {
+          try {
+            sessionStorage.clear();
+            localStorage.removeItem("auth");
+            localStorage.removeItem("user");
+          } catch (err) {
+            console.warn("Error clearing storage during logout:", err);
+          }
+        }
+
+        function handleLogoutClick(e) {
+          e.preventDefault();
+          if (confirmModal) {
+            confirmModal.show();
+          } else {
+            // Fallback: if modal not available, ask a simple confirm
+            if (window.confirm("Apakah Anda yakin ingin keluar dari akun ini?")) {
+              clearClientAuth();
+              window.location.href = "index.html";
+            }
+          }
+        }
+
+        logoutButtons.forEach((btn) => btn.addEventListener("click", handleLogoutClick));
+
+        const confirmBtn = document.getElementById("logoutConfirmBtn");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", function () {
+            clearClientAuth();
+            if (confirmModal) confirmModal.hide();
+            window.location.href = "index.html";
+          });
+        }
+      });
+    </script>
+    <script>
+      // Show/hide 'other' field for registrant relation
+      document.addEventListener('DOMContentLoaded', function () {
+        const relationEl = document.getElementById('registrantRelation');
+        const otherWrapper = document.getElementById('otherRelationWrapper');
+        const otherInput = document.getElementById('otherRelation');
+        if (!relationEl) return;
+        relationEl.addEventListener('change', function () {
+          if (this.value === 'lainnya') {
+            otherWrapper.style.display = 'block';
+            otherInput.setAttribute('required', 'required');
+          } else {
+            otherWrapper.style.display = 'none';
+            otherInput.removeAttribute('required');
+            otherInput.value = '';
+          }
+        });
+      });
+    </script>
+    <script>
+      // Save full form (including parent fields) to localStorage as draft
+      document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('registrationForm');
+        if (!form) return;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const data = {
+            registrantRelation: document.getElementById('registrantRelation')?.value || '',
+            otherRelation: document.getElementById('otherRelation')?.value || '',
+
+            // Student
+            fullName: document.getElementById('fullName')?.value || '',
+            nisn: document.getElementById('nisn')?.value || '',
+            gender: document.getElementById('gender')?.value || '',
+            birthPlace: document.getElementById('birthPlace')?.value || '',
+            birthDate: document.getElementById('birthDate')?.value || '',
+            address: document.getElementById('address')?.value || '',
+
+            // Father
+            fatherName: document.getElementById('fatherName')?.value || '',
+            fatherNIK: document.getElementById('fatherNIK')?.value || '',
+            fatherBirthPlace: document.getElementById('fatherBirthPlace')?.value || '',
+            fatherBirthDate: document.getElementById('fatherBirthDate')?.value || '',
+            fatherJob: document.getElementById('fatherJob')?.value || '',
+            fatherEdu: document.getElementById('fatherEdu')?.value || '',
+            fatherPhone: document.getElementById('fatherPhone')?.value || '',
+            fatherIncome: document.getElementById('fatherIncome')?.value || '',
+
+            // Mother
+            motherName: document.getElementById('motherName')?.value || '',
+            motherNIK: document.getElementById('motherNIK')?.value || '',
+            motherBirthPlace: document.getElementById('motherBirthPlace')?.value || '',
+            motherBirthDate: document.getElementById('motherBirthDate')?.value || '',
+            motherJob: document.getElementById('motherJob')?.value || '',
+            motherEdu: document.getElementById('motherEdu')?.value || '',
+            motherPhone: document.getElementById('motherPhone')?.value || '',
+            motherIncome: document.getElementById('motherIncome')?.value || '',
+
+            // School
+            schoolOrigin: document.getElementById('schoolOrigin')?.value || '',
+            npsn: document.getElementById('npsn')?.value || '',
+            schoolAddress: document.getElementById('schoolAddress')?.value || '',
+          };
+
+          // Basic validation: ensure required fields present
+          if (!data.fullName || !data.fatherName || !data.motherName) {
+            alert('Mohon lengkapi kolom Nama Siswa, Nama Ayah, dan Nama Ibu sebelum menyimpan.');
+            return;
+          }
+
+          localStorage.setItem('formulirData', JSON.stringify(data));
+          localStorage.setItem('formulirSavedAt', new Date().toISOString());
+
+          alert('✅ Data formulir disimpan sebagai draft di browser. Anda dapat melanjutkan nanti.');
+        });
+      });
+      
+      // Load draft from localStorage and populate form
+      function loadDraft() {
+        const raw = localStorage.getItem('formulirData');
+        if (!raw) {
+          alert('Tidak ada draft ditemukan.');
+          return;
+        }
+        let data = {};
+        try {
+          data = JSON.parse(raw);
+        } catch (e) {
+          alert('Gagal membaca draft (data rusak).');
+          return;
+        }
+
+        const setIf = (id, value) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.tagName === 'SELECT' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.value = value || '';
+          // trigger change for registrantRelation to show/hide other field
+          if (id === 'registrantRelation') el.dispatchEvent(new Event('change'));
+        };
+
+        // Student
+        setIf('registrantRelation', data.registrantRelation);
+        setIf('otherRelation', data.otherRelation);
+        setIf('fullName', data.fullName);
+        setIf('nisn', data.nisn);
+        setIf('gender', data.gender);
+        setIf('birthPlace', data.birthPlace);
+        setIf('birthDate', data.birthDate);
+        setIf('address', data.address);
+        setIf('nickname', data.nickname);
+        setIf('religion', data.religion);
+        setIf('bloodType', data.bloodType);
+        setIf('childOrder', data.childOrder);
+        setIf('height', data.height);
+        setIf('weight', data.weight);
+        setIf('emergencyName', data.emergencyName);
+        setIf('emergencyPhone', data.emergencyPhone);
+
+        // Father
+        setIf('fatherName', data.fatherName);
+        setIf('fatherNIK', data.fatherNIK);
+        setIf('fatherBirthPlace', data.fatherBirthPlace);
+        setIf('fatherBirthDate', data.fatherBirthDate);
+        setIf('fatherJob', data.fatherJob);
+        setIf('fatherEdu', data.fatherEdu);
+        setIf('fatherPhone', data.fatherPhone);
+        setIf('fatherIncome', data.fatherIncome);
+
+        // Mother
+        setIf('motherName', data.motherName);
+        setIf('motherNIK', data.motherNIK);
+        setIf('motherBirthPlace', data.motherBirthPlace);
+        setIf('motherBirthDate', data.motherBirthDate);
+        setIf('motherJob', data.motherJob);
+        setIf('motherEdu', data.motherEdu);
+        setIf('motherPhone', data.motherPhone);
+        setIf('motherIncome', data.motherIncome);
+
+        // School
+        setIf('schoolOrigin', data.schoolOrigin);
+        setIf('schoolType', data.schoolType);
+        setIf('lastClass', data.lastClass);
+        setIf('graduationYear', data.graduationYear);
+        setIf('principalName', data.principalName);
+        setIf('schoolPhone', data.schoolPhone);
+        setIf('avgScore', data.avgScore);
+        setIf('npsn', data.npsn);
+        setIf('schoolAddress', data.schoolAddress);
+
+        alert('✅ Draft berhasil dimuat. Periksa kembali isian sebelum menyimpan.');
+      }
+
+      // Clear draft and optional reset form
+      function clearDraft() {
+        if (!confirm('Hapus draft formulir dari browser? Tindakan ini tidak bisa dibatalkan.')) return;
+        localStorage.removeItem('formulirData');
+        localStorage.removeItem('formulirSavedAt');
+        const form = document.getElementById('registrationForm');
+        if (form) form.reset();
+        // hide otherRelation wrapper if visible
+        const otherWrapper = document.getElementById('otherRelationWrapper');
+        if (otherWrapper) otherWrapper.style.display = 'none';
+        alert('✅ Draft dihapus dan form dikosongkan.');
+      }
+    </script>
+  </body>
+</html>
